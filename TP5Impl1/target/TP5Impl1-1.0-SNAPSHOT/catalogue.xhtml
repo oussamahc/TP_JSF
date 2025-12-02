@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Catalogue JSF</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</h:head>
+<h:body>
+    <h2>Catalogue des Produits (JSF + EJB)</h2>
+
+    <h:link value="➕ Ajouter un produit" outcome="ajouter" />
+    <br/><br/>
+
+    <h:form>
+        <h:dataTable value="#{catalogueBean.produits}" var="p">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{p.idProduit}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Nom</f:facet>
+                #{p.nomProduit}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Prix</f:facet>
+                #{p.prix}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Action</f:facet>
+                <h:commandLink value="❌ Supprimer"
+                               action="#{catalogueBean.supprimer(p.idProduit)}"
+                               onclick="if (!confirm('Voulez-vous supprimer ce produit ?')) return false;" />
+            </h:column>
+        </h:dataTable>
+    </h:form>
+</h:body>
+</html>

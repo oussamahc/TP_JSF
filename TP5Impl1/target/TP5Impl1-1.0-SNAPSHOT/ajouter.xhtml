@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Ajouter un Produit</title>
+</h:head>
+<h:body>
+    <h2>Ajouter un nouveau produit</h2>
+
+    <h:form>
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Nom du produit :" for="nom" />
+            <h:inputText id="nom" value="#{catalogueBean.produit.nomProduit}" required="true"
+                         requiredMessage="Le nom est obligatoire"/>
+
+            <h:outputLabel value="Prix :" for="prix" />
+            <h:inputText id="prix" value="#{catalogueBean.produit.prix}" required="true">
+            </h:inputText>
+        </h:panelGrid>
+        <br/>
+
+        <h:commandButton value="Ajouter" action="#{catalogueBean.ajouter}" />
+
+        <h:messages style="color:red" />
+    </h:form>
+
+    <br/>
+    <h:link value="← Retour au catalogue" outcome="catalogue" />
+</h:body>
+</html>
